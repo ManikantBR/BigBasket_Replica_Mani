@@ -47,7 +47,16 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u manikantbr --password-stdin
+
+            # Stop & remove container only if it exists
+            if [ "$(docker ps -aq -f name=myapp)" ]; then
+              docker stop myapp
+              docker rm myapp
+            fi
+
+            # Pull latest image
             docker pull ghcr.io/manikantbr/bigbasket_replica_mani/myapp:latest
-            docker stop myapp || true
-            docker rm myapp || true
+
+            # Run new container
             docker run -d -p 8000:8000 --name myapp ghcr.io/manikantbr/bigbasket_replica_mani/myapp:latest
+
