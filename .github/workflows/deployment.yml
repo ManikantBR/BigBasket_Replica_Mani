@@ -42,7 +42,7 @@ jobs:
       - name: Deploy to server
         uses: appleboy/ssh-action@v0.1.10
         with:
-          host: 51.20.10.115
+          host: 13.62.101.242
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
