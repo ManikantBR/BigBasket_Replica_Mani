@@ -46,8 +46,8 @@ jobs:
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u subhashbillakurthi --password-stdin
-            docker pull ghcr.io/subhashbillakurthi/bigbasket_clone/myapp:latest
+            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u ManikantBR --password-stdin
+            docker pull ghcr.io/ManikantBR/BigBasket_Replica_Mani/myapp:latest
             docker stop myapp || true
             docker rm myapp || true
-            docker run -d -p 8000:8000 --name myapp ghcr.io/subhashbillakurthi/bigbasket_clone/myapp:latest
+            docker run -d -p 8000:8000 --name myapp ghcr.io/ManikantBR/BigBasket_Replica_Mani/myapp:latest
